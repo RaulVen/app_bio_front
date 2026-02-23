@@ -1,10 +1,11 @@
 import React from "react";
+import bioIcon from "@/assets/t(1).webp";
 
 /**
  * Lado izquierdo (como referencia):
- * - Título arriba (BIOFUNGICIDA)
- * - Icono al centro
- * - Bloque inferior "CONSORCIO" + letra que debe llegar HASTA ABAJO
+ * - Título arriba
+ * - Icono al centro (ahora con t(1).webp)
+ * - Bloque inferior "CONSORCIO" + letra pegado hasta abajo
  */
 export default function ConsortiumSideCard({
   title = "BIOFUNGICIDA",
@@ -14,7 +15,6 @@ export default function ConsortiumSideCard({
 }) {
   return (
     <div className="h-full bg-[#d7e3da] border-r border-black/10">
-      {/* Contenedor interno a altura completa */}
       <div className="h-full flex flex-col">
         {/* Título arriba */}
         <div className="px-8 pt-10 text-left">
@@ -28,22 +28,16 @@ export default function ConsortiumSideCard({
           {icon ? (
             icon
           ) : (
-            // Placeholder (tu ícono real va aquí)
-            <svg width="160" height="160" viewBox="0 0 200 200" fill="none">
-              <path
-                d="M100 30c35 0 60 22 60 52 0 15-5 25-12 33-4 5-6 10-6 17v10c0 20-18 35-42 35H100c-24 0-42-15-42-35v-10c0-7-2-12-6-17-7-8-12-18-12-33 0-30 25-52 60-52Z"
-                stroke="rgba(0,0,0,0.85)"
-                strokeWidth="8"
-                strokeLinejoin="round"
-              />
-              <circle cx="86" cy="96" r="6" fill="rgba(0,0,0,0.85)" />
-              <circle cx="114" cy="96" r="6" fill="rgba(0,0,0,0.85)" />
-              <circle cx="100" cy="112" r="6" fill="rgba(0,0,0,0.85)" />
-            </svg>
+            <img
+              src={bioIcon}
+              alt="Icono bioreactor"
+              className="w-[170px] h-[170px] object-contain select-none opacity-95 mix-blend-multiply"
+              draggable={false}
+            />
           )}
         </div>
 
-        {/* ✅ Bloque inferior que debe llegar hasta abajo */}
+        {/* Bloque inferior pegado hacia abajo */}
         <div className="px-8 pb-10">
           <div className="w-full text-center">
             <div className="text-black font-extrabold text-[34px] leading-none">
@@ -54,9 +48,6 @@ export default function ConsortiumSideCard({
             </div>
           </div>
         </div>
-
-        {/* ✅ Este “relleno” hace que el bloque inferior sea rectángulo hasta abajo */}
-        <div className="bg-[#d7e3da] flex-0" />
       </div>
     </div>
   );

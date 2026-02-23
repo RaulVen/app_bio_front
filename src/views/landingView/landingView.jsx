@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 // eslint-disable-next-line no-unused-vars
 import { motion, MotionConfig } from "framer-motion";
-import SoilLifeIcon from "@/components/landing/soil-life-icon";
 import BottomBar from "@/components/common/bottom-bar/bottom-bar";
+
+// ✅ Nueva imagen
+import SoilLifeImg from "@/assets/t(1).webp";
 
 /** Fondo con movimiento suave */
 function AnimatedBackdrop() {
@@ -54,7 +56,11 @@ function WaveBackdrop() {
       animate={{ y: [0, -10, 0], x: [0, 22, 0] }}
       transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
     >
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 1200 600" preserveAspectRatio="none">
+      <svg
+        className="absolute inset-0 w-full h-full"
+        viewBox="0 0 1200 600"
+        preserveAspectRatio="none"
+      >
         <defs>
           <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="18" />
@@ -84,7 +90,6 @@ function WaveBackdrop() {
 export default function LandingView() {
   // fuerza remount para que SIEMPRE se vea la animación al entrar
   const [mountKey, setMountKey] = useState(0);
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMountKey((k) => k + 1), []);
 
   return (
@@ -104,7 +109,12 @@ export default function LandingView() {
           animate={{ scale: 1, y: 0, opacity: 1 }}
           transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="w-full max-w-5xl pt-16">
+          {/* ✅ Animación continua (para que SIEMPRE se vea movimiento) */}
+          <motion.div
+            className="w-full max-w-5xl pt-16"
+            animate={{ y: [0, -8, 0] }}
+            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+          >
             {/* Títulos */}
             <motion.div
               className="text-center"
@@ -122,26 +132,36 @@ export default function LandingView() {
               </div>
             </motion.div>
 
-            {/* Icono central */}
+            {/* Imagen central */}
             <div className="mt-14 flex justify-center">
               <motion.div
+                className="relative"
                 initial={{ scale: 0.92, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ delay: 0.35, duration: 0.9, ease: "easeOut" }}
-                className="relative"
               >
+                {/* Halo suave */}
                 <motion.div
                   className="absolute inset-0 rounded-full bg-black/5 blur-2xl"
-                  animate={{ opacity: [0.35, 0.55, 0.35], scale: [1, 1.05, 1] }}
+                  animate={{ opacity: [0.35, 0.55, 0.35], scale: [1, 1.06, 1] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 />
-                <SoilLifeIcon />
+
+                {/* ✅ Nueva imagen (webp) */}
+                <motion.img
+                  src={SoilLifeImg}
+                  alt="Soil life"
+                  className="relative z-10 w-[210px] sm:w-[260px] object-contain select-none"
+                  draggable={false}
+                  animate={{ rotate: [-0.8, 0.8, -0.8] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                />
               </motion.div>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
 
-        {/* ✅ BottomBar unificado */}
+        {/* BottomBar */}
         <BottomBar />
       </div>
     </MotionConfig>

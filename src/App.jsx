@@ -2,6 +2,7 @@ import React from "react";
 
 import LandingView from "@/views/landingView/landingView";
 import HomeView from "@/views/homeView/homeView";
+import ConsorcioSelectorView from "@/views/consorcioSelectorView/consorcioSelectorView";
 
 // Consorcios
 import MicorrizasView from "@/views/micorrizasView/micorrizasView";
@@ -11,9 +12,9 @@ import FosforoView from "@/views/fosforoView/fosforoView";
 import PotasioView from "@/views/potasioView/potasioView";
 
 // ✅ Cambia aquí la pantalla que quieres ver
-const SCREEN = "home";
+const SCREEN = "Selector";
 // opciones:
-// "landing" | "home" | "micorrizas" | "fijadores" | "biofungicida" | "fosforo" | "potasio"
+// "landing" | "home" | "Selector" | "micorrizas" | "fijadores" | "biofungicida" | "fosforo" | "potasio"
 
 export default function App() {
   switch (SCREEN) {
@@ -37,6 +38,9 @@ export default function App() {
 
     case "potasio":
       return <PotasioView />;
+
+    case "Selector":
+      return <ConsorcioSelectorView />;
 
     default:
       return <HomeView />;

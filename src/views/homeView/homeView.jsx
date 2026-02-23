@@ -1,5 +1,9 @@
 import React from "react";
 import BottomBar from "@/components/common/bottom-bar/bottom-bar";
+import Gauge from "@/components/home-components/gauge/gauge";
+
+// ✅ Fondo/ícono (webp)
+import bioBg from "@/assets/t(1).webp";
 
 /** ---------- Helpers ---------- */
 function statusFromValue(value, { goodMax, warnMax }) {
@@ -14,7 +18,11 @@ function SwitchRow({ label, on = true }) {
       <div className="text-white/80 text-sm">{label}</div>
 
       <div className="flex items-center gap-3">
-        <div className={`text-xs font-semibold ${on ? "text-emerald-400" : "text-white/50"}`}>
+        <div
+          className={`text-xs font-semibold ${
+            on ? "text-emerald-400" : "text-white/50"
+          }`}
+        >
           {on ? "ENCENDIDO" : "APAGADO"}
         </div>
 
@@ -22,7 +30,9 @@ function SwitchRow({ label, on = true }) {
         <div
           className={[
             "w-12 h-7 rounded-full border",
-            on ? "bg-emerald-500/80 border-emerald-300/40" : "bg-white/10 border-white/15",
+            on
+              ? "bg-emerald-500/80 border-emerald-300/40"
+              : "bg-white/10 border-white/15",
             "relative",
           ].join(" ")}
         >
@@ -54,7 +64,13 @@ function GlassCard({ children, className = "" }) {
   );
 }
 
-function MetricTile({ title = "O₂", value = "480", unit = "ppm", note = "Concentración control", status = "Óptimo" }) {
+function MetricTile({
+  title = "O₂",
+  value = "480",
+  unit = "ppm",
+  note = "Control de concentración",
+  status = "Óptimo",
+}) {
   return (
     <div
       className={[
@@ -69,7 +85,8 @@ function MetricTile({ title = "O₂", value = "480", unit = "ppm", note = "Conce
 
       <div className="px-4 py-4 text-center">
         <div className="text-white font-black text-3xl leading-none">
-          {value} <span className="text-white/80 text-lg font-bold">{unit}</span>
+          {value}{" "}
+          <span className="text-white/80 text-lg font-bold">{unit}</span>
         </div>
 
         <div className="mt-3 text-white/80 text-sm">{note}</div>
@@ -81,43 +98,11 @@ function MetricTile({ title = "O₂", value = "480", unit = "ppm", note = "Conce
   );
 }
 
-/** Placeholder para que compile aunque tu Gauge real aún use Mantine */
-function GaugePlaceholder({ title = "Tanque 1", value = "6.4", subtitle = "Nivel de\nsaturación\nadecuado" }) {
-  return (
-    <div className="flex flex-col items-center">
-      <div className="text-white/85 text-sm mb-2">
-        {title} <span className="text-white/60">PH</span>
-      </div>
-
-      <div className="w-[240px] h-[240px] rounded-full border border-white/10 bg-white/5 backdrop-blur-md relative shadow-[0_18px_60px_rgba(0,0,0,0.35)]">
-        {/* aro */}
-        <div className="absolute inset-5 rounded-full border border-white/15" />
-
-        {/* aguja simple */}
-        <div className="absolute left-1/2 top-1/2 w-[2px] h-[80px] bg-white/80 origin-bottom -translate-x-1/2 -translate-y-full rotate-[35deg]" />
-        <div className="absolute left-1/2 top-1/2 w-4 h-4 bg-white/25 rounded-full -translate-x-1/2 -translate-y-1/2 border border-white/10" />
-
-        {/* texto */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <div className="text-white font-black text-2xl">{value}</div>
-          <div className="mt-3 text-white/70 text-xs whitespace-pre-line text-center leading-snug">
-            {subtitle}
-          </div>
-        </div>
-
-        {/* marcas laterales (0 y 82 para parecerse) */}
-        <div className="absolute left-7 bottom-14 text-white/70 text-xs">0</div>
-        <div className="absolute right-7 bottom-14 text-white/70 text-xs">82</div>
-      </div>
-    </div>
-  );
-}
-
 function BioReactorTile({ label = "Biorreactor 1", status = "good" }) {
   const styles = {
-    good: { ring: "ring-emerald-300/60", bg: "bg-emerald-500/10" },
-    warn: { ring: "ring-amber-300/70", bg: "bg-amber-500/10" },
-    risk: { ring: "ring-rose-300/70", bg: "bg-rose-500/10" },
+    good: { ring: "ring-emerald-300/60" },
+    warn: { ring: "ring-amber-300/70" },
+    risk: { ring: "ring-rose-300/70" },
   };
   const s = styles[status] ?? styles.good;
 
@@ -130,14 +115,34 @@ function BioReactorTile({ label = "Biorreactor 1", status = "good" }) {
           "w-[120px] h-[92px] rounded-xl",
           "ring-1",
           s.ring,
-          s.bg,
-          "border border-white/10 backdrop-blur-md",
+          "border border-white/10",
           "shadow-[0_12px_40px_rgba(0,0,0,0.35)]",
+          "overflow-hidden",
+          "relative",
           "flex items-center justify-center",
         ].join(" ")}
       >
-        {/* Icono placeholder. Si ya tienes el SVG del biorreactor, lo ponemos aquí */}
-        <div className="text-white/90 text-2xl">🧫</div>
+        {/* ✅ Fondo igual al de la página */}
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${bioBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+
+        {/* ✅ capa glass encima */}
+        <div className="absolute inset-0 bg-white/5 backdrop-blur-[2px]" />
+
+        {/* ✅ icono (webp) sin fondo blanco */}
+        <img
+          src={bioBg}
+          alt="bio"
+          className="relative z-10 w-16 h-16 object-contain invert brightness-200 contrast-200 select-none"
+          draggable={false}
+        />
       </div>
     </div>
   );
@@ -147,18 +152,22 @@ function HistoryMiniCard() {
   return (
     <GlassCard className="p-4">
       <div className="flex items-center gap-2">
-        <div className="text-white/80">📈</div>
+        <img
+          src={bioBg}
+          alt="bio"
+          className="w-5 h-5 object-contain mix-blend-screen select-none"
+          draggable={false}
+        />
         <div className="text-white/90 font-bold">Historial y gráficas</div>
       </div>
 
-      <div className="mt-2 grid grid-cols-[1fr_120px] gap-4 items-center">
+      <div className="mt-2 grid grid-cols-[1fr_140px] gap-4 items-center">
         <div className="text-white/70 text-sm leading-snug">
           Explora la tendencia de las últimas 72 horas y revisa eventos críticos.
         </div>
 
-        {/* mini chart */}
         <div className="h-12 w-full rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
-          <svg viewBox="0 0 120 40" className="w-[110px] h-[34px]">
+          <svg viewBox="0 0 120 40" className="w-[120px] h-[34px]">
             <polyline
               fill="none"
               stroke="rgba(255,255,255,0.7)"
@@ -238,16 +247,36 @@ export default function HomeView() {
         <div className="grid grid-cols-12 gap-8 items-start">
           {/* LEFT */}
           <div className="col-span-12 lg:col-span-8">
-            {/* Gauges */}
+            {/* Gauges + tiles */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
               <div className="flex flex-col items-center gap-6">
-                <GaugePlaceholder title="Tanque 1" value="6,4" />
-                <MetricTile />
+                <Gauge
+                  title="Tanque 1"
+                  value={6.4}
+                  min={0}
+                  max={82}
+                  unit=""
+                  labels={[0, 82]}
+                  statusLabel=""
+                  centerText="Nivel de saturación adecuado"
+                  footerValue=""
+                />
+                <MetricTile title="O₂" value="480" unit="ppm" />
               </div>
 
               <div className="flex flex-col items-center gap-6">
-                <GaugePlaceholder title="Tanque 2" value="6,4" />
-                <MetricTile />
+                <Gauge
+                  title="Tanque 2"
+                  value={6.4}
+                  min={0}
+                  max={82}
+                  unit=""
+                  labels={[0, 82]}
+                  statusLabel=""
+                  centerText="Nivel de saturación adecuado"
+                  footerValue=""
+                />
+                <MetricTile title="O₂" value="480" unit="ppm" />
               </div>
             </div>
 

@@ -9,9 +9,11 @@ import PotasioContent from "@/components/consortium-potasio/potasio-content/pota
 
 export default function PotasioView() {
   return (
-    <div className="min-h-screen w-full bg-[#f2f2f2] relative overflow-hidden">
-      {/* Fondo suave */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(255,255,255,1)_0%,rgba(241,241,241,1)_55%,rgba(232,232,232,1)_100%)]" />
+    <div className="min-h-screen w-full bg-[#0b1623] relative overflow-hidden">
+      {/* Fondo tipo "neblina/spotlight" */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_35%_20%,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0.04)_35%,rgba(0,0,0,0)_70%)]" />
+      <div className="pointer-events-none absolute -top-64 -left-64 h-[720px] w-[720px] rounded-full bg-white/5 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-80 -right-72 h-[820px] w-[820px] rounded-full bg-white/5 blur-3xl" />
 
       {/* Layout */}
       <div className="relative z-10 max-w-6xl mx-auto px-10 pt-10 pb-28">
